@@ -10,7 +10,7 @@ function VideoCard({ title, url, date, category, duration }: VideoCardProps) {
     return (
         <div className="video-card">
             <div className="video-card-thumb">
-                <video controls>
+                <video controls preload="none">
                     <source src={url} type="video/mp4" />
                 </video>
                 {category && <span className="badge">{category}</span>}
