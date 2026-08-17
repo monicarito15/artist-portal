@@ -15,14 +15,16 @@ function Home() {
     return (
         <main>
             <h2>Videoer</h2>
-            {videos.map((video) => (
-                <VideoCard 
-                    key={video.id}
-                    title={video.title}
-                    url={video.url}
-                    date={video.date}
-                />
-            ))}
+            <div className="video-grid">
+                {videos.map((video) => (
+                    <VideoCard
+                        key={video.id}
+                        title={video.title}
+                        url={video.url}
+                        date={video.date}
+                    />
+                ))}
+            </div>
         </main>
     );
 }
