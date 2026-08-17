@@ -82,6 +82,54 @@ export const getvideos = async (): Promise<Video[]> => {
             date: "1. juli 2026",
             category: "Intervju",
             duration: "41:05"
+        },
+        {
+            id: 10,
+            title: "Konsert Stavanger 2026",
+            url: `${AZURE_BASE_URL}/9892553-hd_1920_1080_24fps.mp4`,
+            date: "25. juni 2026",
+            category: "Live",
+            duration: "1:28:33"
+        },
+        {
+            id: 11,
+            title: "Melding fra Åge — sommer 2026",
+            url: `${AZURE_BASE_URL}/9892553-hd_1920_1080_24fps.mp4`,
+            date: "20. juni 2026",
+            category: "Melding",
+            duration: "5:02"
+        },
+        {
+            id: 12,
+            title: "Bak kulissene — Skatval",
+            url: `${AZURE_BASE_URL}/9892553-hd_1920_1080_24fps.mp4`,
+            date: "15. juni 2026",
+            category: "Bak kulissene",
+            duration: "14:17"
+        },
+        {
+            id: 13,
+            title: "Tutorial — Trondheimsnatt på gitar",
+            url: `${AZURE_BASE_URL}/9892553-hd_1920_1080_24fps.mp4`,
+            date: "10. juni 2026",
+            category: "Tutorial",
+            duration: "19:44"
+        },
+        {
+            id: 14,
+            title: "Q&A — spørsmål fra fans del 2",
+            url: `${AZURE_BASE_URL}/9892553-hd_1920_1080_24fps.mp4`,
+            date: "5. juni 2026",
+            category: "Q&A",
+            duration: "28:30"
+        },
+        {
+            id: 15,
+            title: "Konsert Tromsø — midnattssol",
+            url: `${AZURE_BASE_URL}/9892553-hd_1920_1080_24fps.mp4`,
+            date: "1. juni 2026",
+            category: "Live",
+            duration: "1:55:10"
         }
     ];
 };
