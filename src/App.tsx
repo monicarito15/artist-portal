@@ -4,7 +4,7 @@ import Home from './pages/Home';
 function App() {
     return (
         <div>
-            <Header artistName="Artist Name TEST" />
+            <Header />
             <Home />
         </div>
     );

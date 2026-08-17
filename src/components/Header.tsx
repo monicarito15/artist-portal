@@ -1,14 +1,14 @@
-
-interface HeaderProps {
-    artistName: string;
-}
-
-function Header({ artistName }: HeaderProps) {
+function Header() {
     return (
-        <header>
-            <h1>{artistName}</h1>
-            <nav>
-                <a href="/">Videoer</a>
+        <header className="site-header">
+            <div className="logo-block">
+                <img src="/signature.png" alt="Åge Aleksandersen" />
+                <span>Offisiell hjemmeside</span>
+            </div>
+            <nav className="site-nav">
+                <a href="/" className="active">VIP Videoer</a>
+                <a href="/admin">Admin</a>
+                <a href="/logg-inn">Logg inn</a>
             </nav>
         </header>
     );
