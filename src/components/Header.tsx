@@ -1,6 +1,16 @@
+import { useEffect, useState } from 'react';
+
 function Header() {
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 20);
+        window.addEventListener('scroll', onScroll);
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
+
     return (
-        <header className="site-header">
+        <header className={`site-header${scrolled ? ' scrolled' : ''}`}>
             <div className="logo-block">
                 <img src="/signature.png" alt="Åge Aleksandersen" />
                 <span>Offisiell hjemmeside</span>
