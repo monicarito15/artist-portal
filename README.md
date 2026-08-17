@@ -1,75 +1,60 @@
-# React + TypeScript + Vite
+# Åge Aleksandersen — VIP Video Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Eksklusiv videoportal for Åge Aleksandersen. Lar fans se private videoer, bak kulissene-innhold, intervjuer og livekonsertopptak.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React + TypeScript** — frontend
+- **Vite** — build tool
+- **Azure Blob Storage** — lagring av videofiler
+- **Azure Static Web Apps** — hosting og CI/CD via GitHub Actions
 
-## React Compiler
+## Funksjonalitet
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Videogrid med 3 kolonner (responsiv)
+- Søk etter videoer
+- Filtrer etter kategori: Live, Bak kulissene, Intervju, Q&A, Tutorial, Melding
+- Sortering og grid/liste-visning
+- Lazy loading — video lastes kun når brukeren trykker play
+- Header matcher offisiell design på åge.no
 
-## Expanding the ESLint configuration
+## Kjør lokalt
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Deploy
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Push til `main` trigrer automatisk deploy til Azure Static Web Apps via GitHub Actions.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+For å jobbe uten å bruke Azure-tokens, bruk `dev`-branchen:
+
+```bash
+git checkout dev
+# ... gjør endringer ...
+git checkout main
+git merge dev
+git push origin main
+```
+
+## Struktur
 
 ```
+src/
+  components/
+    Header.tsx       # Sticky header med Åge-signatur og navigasjon
+    VideoCard.tsx    # Videocard med thumbnail, badge og varighet
+  pages/
+    Home.tsx         # Hovedside med søk, filtre og videogrid
+  services/
+    azureStorage.ts  # Henter videoer fra Azure Blob Storage
+public/
+  hero.jpg           # Bakgrunnsbilde
+  signature.png      # Åge sin signatur (logo)
+```
+
+## Laget av
+
+Carolina Cabrera Mera — [GitHub](https://github.com/monicarito15)
