@@ -1,8 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Header from './components/Header'
 import Home from './pages/Home'
-import Login from './pages/Login'
-import Register from './pages/Register'
+import Auth from './pages/Auth'
 import Admin from './pages/Admin'
 import { useAuth } from './hooks/useAuth'
 
@@ -20,8 +19,8 @@ function App() {
         <BrowserRouter>
             <Header />
             <Routes>
-                <Route path="/logg-inn" element={<Login />} />
-                <Route path="/registrer" element={<Register />} />
+                <Route path="/logg-inn" element={<Auth />} />
+                <Route path="/registrer" element={<Auth defaultTab="register" />} />
                 <Route path="/" element={
                     <ProtectedRoute>
                         <Home />
