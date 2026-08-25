@@ -6,9 +6,10 @@ interface VideoCardProps {
     date: string;
     category?: string;
     duration?: string;
+    views?: string;
 }
 
-function VideoCard({ title, url, date, category, duration }: VideoCardProps) {
+function VideoCard({ title, url, date, category, duration, views }: VideoCardProps) {
     const [playing, setPlaying] = useState(false);
 
     return (
@@ -27,12 +28,16 @@ function VideoCard({ title, url, date, category, duration }: VideoCardProps) {
                         </button>
                     </div>
                 )}
-                {category && <span className="badge">{category}</span>}
                 {duration && <span className="duration">{duration}</span>}
             </div>
             <div className="video-card-info">
+                {category && (
+                    <span className={`badge badge--${category.toLowerCase()}`}>
+                        {category.toUpperCase()}
+                    </span>
+                )}
                 <h3>{title}</h3>
-                <p>{date}</p>
+                <p>{date}{views ? `  ·  ${views} visninger` : ''}</p>
             </div>
         </div>
     );

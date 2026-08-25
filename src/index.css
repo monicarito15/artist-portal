@@ -5,7 +5,7 @@
 }
 
 :root {
-  --bg: #0d1117;
+  --bg: #0a0a0f;
   --bg-card: #141b24;
   --gold: #c9a84c;
   --gold-light: #e2c06a;
@@ -84,23 +84,82 @@ body {
   color: var(--gold);
 }
 
-/* ── CONTENT SECTION ── */
-.content-section {
+/* ── HOME HERO ── */
+.home-hero {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+}
+
+.home-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.home-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.home-hero-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'Arial', sans-serif;
+  margin-bottom: 14px;
+}
+
+.home-hero-title {
+  font-size: 3rem;
+  font-family: 'Georgia', serif;
+  color: #fff;
+  font-weight: normal;
+}
+
+/* ── HOME CONTENT ── */
+.home-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 100px 48px 80px;
+  padding: 40px 48px 80px;
+}
+
+/* ── TOOLBAR ── */
+.home-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
 /* ── SEARCH ── */
 .search-bar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: #141414;
   border: 1px solid var(--border);
   border-radius: 3px;
-  padding: 14px 20px;
-  margin-bottom: 20px;
+  padding: 10px 16px;
+  width: 280px;
+  flex-shrink: 0;
 }
 
 .search-bar input {
@@ -108,7 +167,7 @@ body {
   border: none;
   outline: none;
   color: var(--text);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-family: 'Arial', sans-serif;
   width: 100%;
 }
@@ -117,31 +176,23 @@ body {
   color: var(--text-muted);
 }
 
-/* ── FILTERS BAR ── */
-.filters-bar {
+/* ── FILTER PILLS ── */
+.filters-pills {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
-}
-
-.filters-left {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 6px;
   flex: 1;
+  flex-wrap: wrap;
 }
 
 .pill {
   background: transparent;
   border: 1px solid var(--pill-border);
   color: var(--text);
-  padding: 7px 16px;
-  font-size: 0.78rem;
+  padding: 8px 14px;
+  font-size: 0.72rem;
   font-family: 'Arial', sans-serif;
-  letter-spacing: 0.5px;
-  border-radius: 20px;
+  letter-spacing: 0.8px;
+  border-radius: 3px;
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -158,48 +209,17 @@ body {
   font-weight: bold;
 }
 
-.filters-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .sort-select {
   background: #141414;
   border: 1px solid var(--pill-border);
   color: var(--text);
-  padding: 7px 12px;
+  padding: 8px 12px;
   font-size: 0.78rem;
   font-family: 'Arial', sans-serif;
   border-radius: 3px;
   cursor: pointer;
   outline: none;
-}
-
-.view-toggle {
-  display: flex;
-  gap: 4px;
-}
-
-.view-btn {
-  background: transparent;
-  border: 1px solid var(--pill-border);
-  color: var(--text-muted);
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.15s;
-  font-size: 1rem;
-}
-
-.view-btn.active,
-.view-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  flex-shrink: 0;
 }
 
 /* ── VIDEO COUNT ── */
@@ -214,33 +234,30 @@ body {
 .video-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.video-grid.list-view {
-  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
 /* ── VIDEO CARD ── */
 .video-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  overflow: hidden;
-  transition: border-color 0.2s, transform 0.2s;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
   cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  padding: 8px;
 }
 
 .video-card:hover {
-  border-color: var(--gold);
   transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .video-card-thumb {
   position: relative;
   aspect-ratio: 16/9;
   overflow: hidden;
-  background: #000;
+  background: #111;
+  border-radius: 4px;
 }
 
 .video-card-thumb video {
@@ -281,21 +298,6 @@ body {
   padding-left: 3px;
 }
 
-.badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: var(--gold);
-  color: #0a0a0a;
-  font-size: 0.62rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-family: 'Arial', sans-serif;
-  font-weight: bold;
-  padding: 4px 10px;
-  border-radius: 2px;
-}
-
 .duration {
   position: absolute;
   bottom: 8px;
@@ -308,16 +310,35 @@ body {
   border-radius: 2px;
 }
 
+/* ── VIDEO CARD INFO ── */
 .video-card-info {
-  padding: 14px 16px;
+  padding: 12px 2px 0;
 }
 
+.badge {
+  display: inline-block;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-bottom: 8px;
+}
+
+.badge--konsert     { background: rgba(201, 168, 76, 0.2);  color: #c9a84c; }
+.badge--backstage   { background: rgba(59, 130, 246, 0.2);  color: #60a5fa; }
+.badge--musikkvideo { background: rgba(139, 92, 246, 0.2);  color: #a78bfa; }
+.badge--intervju    { background: rgba(16, 185, 129, 0.2);  color: #34d399; }
+
 .video-card-info h3 {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: normal;
   color: #eee;
   margin-bottom: 6px;
-  font-family: 'Arial', sans-serif;
+  font-family: 'Georgia', serif;
+  line-height: 1.3;
 }
 
 .video-card-info p {
@@ -329,13 +350,16 @@ body {
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
   .video-grid { grid-template-columns: repeat(2, 1fr); }
+  .home-toolbar { flex-wrap: wrap; }
+  .search-bar { width: 100%; }
 }
 
 @media (max-width: 600px) {
   .site-header { padding: 14px 20px; }
   .site-nav { gap: 16px; }
-  .content-section { padding: 32px 20px 60px; }
+  .home-content { padding: 24px 20px 60px; }
   .video-grid { grid-template-columns: 1fr; }
+  .home-hero-title { font-size: 2rem; }
 }
 /* ── AUTH PAGES ── */                                                                                                                                                                                  
   .auth-page {                                                                                                                                                                                            
