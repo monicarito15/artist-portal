@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import VideoCard from "../components/VideoCard";
+import FilmStripCarousel from "../components/FilmStripCarousel";
 import { getvideos } from "../services/azureStorage";
 import type { Video } from "../services/azureStorage";
 
@@ -25,14 +26,7 @@ function Home() {
 
     return (
         <>
-            <section className="home-hero">
-                <img src="/hero.jpg" alt="" className="home-hero-bg" />
-                <div className="home-hero-overlay" />
-                <div className="home-hero-content">
-                    <span className="home-hero-label">Eksklusivt medlemsinnhold</span>
-                    <h1 className="home-hero-title">Videoarkiv</h1>
-                </div>
-            </section>
+            <FilmStripCarousel />
 
             <main className="home-content">
                 <div className="home-toolbar">
