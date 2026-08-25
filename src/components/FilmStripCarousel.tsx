@@ -17,7 +17,7 @@ const HOLES = Array.from({ length: 30 })
 
 export default function FilmStripCarousel() {
     const [current, setCurrent] = useState(0)
-    const timerRef = useRef<ReturnType<typeof setInterval>>()
+    const timerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
     const dragStart = useRef<number | null>(null)
     const dragDelta = useRef(0)
 
