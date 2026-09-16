@@ -21,16 +21,8 @@ function App() {
             <Routes>
                 <Route path="/logg-inn" element={<Auth />} />
                 <Route path="/registrer" element={<Auth defaultTab="register" />} />
-                <Route path="/" element={
-                    <ProtectedRoute>
-                        <Home />
-                    </ProtectedRoute>
-                } />
-                <Route path="/admin" element={
-                    <ProtectedRoute>
-                        <Admin />
-                    </ProtectedRoute>
-                } />
+                <Route path="/" element={<Home />} />
+                <Route path="/admin" element={<Admin />} />
             </Routes>
         </BrowserRouter>
     )
