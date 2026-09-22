@@ -32,3 +32,4 @@
 /Users/carolinamera/artist-portal/VideoApi/obj/Debug/net10.0/VideoApi.pdb
 /Users/carolinamera/artist-portal/VideoApi/obj/Debug/net10.0/VideoApi.genruntimeconfig.cache
 /Users/carolinamera/artist-portal/VideoApi/obj/Debug/net10.0/ref/VideoApi.dll
+/Users/carolinamera/artist-portal/VideoApi/bin/Debug/net10.0/Npgsql.dll

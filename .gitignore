@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Environment variables
+VideoApi/.env
+VideoApi/appsettings.json
+
 # Claude
 CLAUDE.md
 ArtistPortal_PRD.md
