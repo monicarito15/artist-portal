@@ -4,77 +4,78 @@ Eksklusiv videoportal for Åge Aleksandersen. Fans betaler 99 NOK/mnd og får ti
 
 ## Tech stack
 
-- **React + TypeScript** — frontend
-- **Vite** — build tool
-- **Supabase Auth** — autentisering inkl. Google OAuth
-- **Stripe** — abonnement 99 NOK/mnd
-- **Azure Blob Storage** — lagring av videofiler (private containere + signed URLs)
+- **React + TypeScript + Vite** — frontend
+- **Supabase Auth** — autentisering inkl. Google OAuth og email/passord
+- **Supabase PostgreSQL** — database for videometadata
+- **.NET 10 Web API** — backend som returnerer videoliste fra Supabase
+- **Azure Blob Storage** — lagring av videofiler
 - **Azure Static Web Apps** — hosting og CI/CD via GitHub Actions
 
 ## Funksjonalitet
 
-- Innlogging og registrering via Supabase Auth (Google OAuth)
+- Innlogging og registrering via Supabase Auth (Google OAuth + email/passord)
 - ProtectedRoute — kun innloggede brukere får tilgang til innhold
-- Videogrid med 3 kolonner (responsiv)
-- Søk etter videoer
-- Filtrer etter kategori: Live, Bak kulissene, Intervju, Q&A, Tutorial, Melding
-- Sortering og grid/liste-visning
+- Videogrid med søk, filtrering etter kategori og sortering
 - Lazy loading — video lastes kun når brukeren trykker play
-- Admin-panel for opplasting og administrasjon av videoer
+- Backend API i .NET som henter videoer fra Supabase
 - Header matcher offisiell design på åge.no
 
 ## Kjør lokalt
 
+**Frontend:**
 ```bash
 npm install
 npm run dev
 ```
 
+**Backend (.NET API):**
+```bash
+cd VideoApi
+dotnet run
+```
+
+Frontend kjører på `http://localhost:5173`, API på `http://localhost:5274`.
+
+> API krever `appsettings.json` med Supabase connection string (ikke i git).
+
 ## Deploy
 
 Push til `main` trigrer automatisk deploy til Azure Static Web Apps via GitHub Actions.
-
-For å jobbe uten å bruke Azure-tokens, bruk `dev`-branchen:
-
-```bash
-git checkout dev
-# ... gjør endringer ...
-git checkout main
-git merge dev
-git push origin main
-```
 
 ## Struktur
 
 ```
 src/
   components/
-    Header.tsx          # Sticky header med Åge-signatur og navigasjon
-    VideoCard.tsx       # Videokort med thumbnail, badge og varighet
+    Header.tsx            # Sticky header med Åge-signatur og navigasjon
+    VideoCard.tsx         # Videokort med thumbnail, badge og varighet
+    FilmStripCarousel.tsx # Karusell på forsiden
   hooks/
-    useAuth.ts          # Hook for auth-state via Supabase
+    useAuth.ts            # Hook for auth-state via Supabase
   lib/
-    supabase.ts         # Supabase-klient
+    supabase.ts           # Supabase-klient
   pages/
-    Auth.tsx            # Felles auth-side (login + register tabs)
-    Login.tsx           # Innloggingsside
-    Register.tsx        # Registreringsside
-    Home.tsx            # Hovedside med søk, filtre og videogrid
-    Admin.tsx           # Admin-panel
+    Auth.tsx              # Felles auth-side (login + register tabs)
+    Home.tsx              # Hovedside med søk, filtre og videogrid
+    Admin.tsx             # Admin-panel
   services/
-    azureStorage.ts     # Henter videoer fra Azure Blob Storage
+    azureStorage.ts       # Kaller .NET API for å hente videoer
+VideoApi/
+  Program.cs              # .NET API — henter videoer fra Supabase
+  appsettings.json        # Konfigurasjon (ikke i git)
 public/
-  hero.jpg              # Bakgrunnsbilde
-  signature.png         # Åge sin signatur (logo)
+  hero.jpg
+  signature.png
 ```
 
 ## Utviklingsfaser
 
 - [x] Fase 1 — Supabase Auth + login/register + ProtectedRoute
-- [ ] Fase 2 — Stripe-abonnement + webhook
-- [ ] Fase 3 — Tilgangskontroll + private Azure Blob URLs
-- [ ] Fase 4 — Admin-panel (upload, rediger, slett video)
-- [ ] Fase 5 — Lansering
+- [x] Fase 2 — .NET API + Supabase `videos`-tabell (lokal)
+- [ ] Fase 3 — Deploy .NET API til Azure + merge til main
+- [ ] Fase 4 — Tilgangskontroll + private Azure Blob URLs
+- [ ] Fase 5 — Admin-panel (upload, rediger, slett video)
+- [ ] Fase 6 — Stripe-abonnement (ved kommersialisering)
 
 ## Laget av
 
