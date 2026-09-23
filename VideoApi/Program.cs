@@ -1,4 +1,6 @@
 using Npgsql;
+using System.Net;
+using System.Net.Sockets;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +27,11 @@ app.UseCors("AllowReact");
 
 var connectionString = builder.Configuration.GetConnectionString("Supabase")
     ?? throw new Exception("Supabase connection string not found in appsettings.json");
+
+// Force IPv4 — Azure App Service F1 on Linux does not support outbound IPv6
+var supabaseHost = new NpgsqlConnectionStringBuilder(connectionString).Host!;
+var ipv4 = (await Dns.GetHostAddressesAsync(supabaseHost, AddressFamily.InterNetwork)).First();
+connectionString = connectionString.Replace($"Host={supabaseHost}", $"Host={ipv4};SSL Host={supabaseHost}");
 
 var blobBaseUrl = builder.Configuration["AZURE_BLOB_BASE_URL"]
     ?? throw new Exception("AZURE_BLOB_BASE_URL not found in configuration");
