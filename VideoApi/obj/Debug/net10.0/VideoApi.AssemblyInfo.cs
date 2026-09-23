@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VideoApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38947b1538c05befc1c784623c0b1c23272f25a1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4f35e3f3c7d69805abed70f21dfbabc3ad8d4c4e")]
 [assembly: System.Reflection.AssemblyProductAttribute("VideoApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VideoApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
