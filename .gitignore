@@ -16,6 +16,10 @@ dist-ssr
 VideoApi/.env
 VideoApi/appsettings.json
 
+# .NET build artifacts
+VideoApi/bin/
+VideoApi/obj/
+
 # Claude
 CLAUDE.md
 ArtistPortal_PRD.md
