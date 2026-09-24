@@ -28,10 +28,7 @@ app.UseCors("AllowReact");
 var connectionString = builder.Configuration.GetConnectionString("Supabase")
     ?? throw new Exception("Supabase connection string not found in appsettings.json");
 
-// Force IPv4 — Azure App Service F1 on Linux does not support outbound IPv6
 var supabaseHost = new NpgsqlConnectionStringBuilder(connectionString).Host!;
-var ipv4 = (await Dns.GetHostAddressesAsync(supabaseHost, AddressFamily.InterNetwork)).First();
-connectionString = connectionString.Replace($"Host={supabaseHost}", $"Host={ipv4};SSL Host={supabaseHost}");
 
 var blobBaseUrl = builder.Configuration["AZURE_BLOB_BASE_URL"]
     ?? throw new Exception("AZURE_BLOB_BASE_URL not found in configuration");
@@ -40,7 +37,11 @@ app.MapGet("/videos", async () =>
 {
     var videos = new List<Video>();
 
-    await using var conn = new NpgsqlConnection(connectionString);
+    // Force IPv4 per request — Azure App Service F1 on Linux does not support outbound IPv6
+    var ipv4 = (await Dns.GetHostAddressesAsync(supabaseHost, AddressFamily.InterNetwork)).First();
+    var ipv4ConnectionString = connectionString.Replace($"Host={supabaseHost}", $"Host={ipv4};SSL Host={supabaseHost}");
+
+    await using var conn = new NpgsqlConnection(ipv4ConnectionString);
     await conn.OpenAsync();
 
     await using var cmd = new NpgsqlCommand("SELECT id, title, category, date, duration, views, blob_name, thumbnail_name FROM videos ORDER BY id DESC", conn);
